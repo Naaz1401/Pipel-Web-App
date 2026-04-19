@@ -1,0 +1,78 @@
+Build a modern, interactive web application called “Pipeline Hazard Simulator” to visualize CPU instruction pipelining.
+
+Core Requirements:
+
+1. Pipeline Visualization:
+
+* Display a 5-stage CPU pipeline: IF, ID, EX, MEM, WB
+* Show multiple instructions flowing through stages across clock cycles
+* Represent this as a dynamic timeline/grid (rows = instructions, columns = clock cycles)
+* Animate instruction movement step-by-step (play, pause, next cycle controls)
+
+2. Instruction Input:
+
+* Allow users to input simple assembly-like instructions (e.g., ADD R1, R2, R3)
+* Provide a few preloaded examples
+* Automatically detect dependencies between instructions
+
+3. Data Hazard Simulation:
+
+* Detect RAW (Read After Write) hazards
+* Visually highlight hazards (e.g., red links or warnings between instructions)
+* Show which register is causing the dependency
+
+4. Stalls / Pipeline Bubbles:
+
+* Automatically insert stalls when hazards occur (if forwarding is OFF)
+* Represent stalls as “bubbles” or empty blocks in the pipeline
+* Animate pauses clearly so users understand delay
+
+5. Forwarding (Data Bypassing):
+
+* Add a toggle switch: Forwarding ON/OFF
+* When ON, reduce stalls and show forwarding paths with animated arrows
+* Visually demonstrate how data moves from EX/MEM stages to dependent instructions
+
+6. Clock Cycle Control:
+
+* Provide controls: Play, Pause, Step Forward, Reset
+* Display current clock cycle number
+* Allow adjustable speed for animation
+
+7. UI/UX Design:
+
+* Clean, modern UI with a dark theme
+* Use color coding:
+
+  * Each instruction has a unique color
+  * Hazards = red
+  * Stalls = gray/transparent
+  * Forwarding paths = glowing arrows
+* Add tooltips explaining each stage and hazard when hovered
+
+8. Educational Panel:
+
+* Side panel explaining:
+
+  * What is pipelining
+  * What are hazards (RAW)
+  * What are stalls and forwarding
+* Update explanations dynamically based on what is happening in the simulation
+
+9. Tech Stack:
+
+* Frontend: React (with Tailwind CSS)
+* Animations: Framer Motion or similar
+* State management: simple React state or Zustand
+* No backend required
+
+10. Bonus Features (if possible):
+
+* Support different instruction types (LOAD, STORE, ADD, SUB)
+* Show CPI (Cycles Per Instruction)
+* Add structural hazard simulation (optional)
+
+Goal:
+The app should feel like an interactive learning tool that helps students visually understand how instructions flow in a pipeline, where hazards occur, and how forwarding improves performance.
+
+Focus on smooth animations, clarity, and strong visual explanation rather than complexity.
