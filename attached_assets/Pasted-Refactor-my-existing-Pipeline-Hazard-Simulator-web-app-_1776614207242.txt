@@ -1,0 +1,71 @@
+Refactor my existing “Pipeline Hazard Simulator” web app into a clean, production-ready GitHub project.
+
+Requirements:
+
+1. Project Structure:
+
+* Organize the code into a proper folder structure:
+  /src
+  /components
+  /utils
+  /hooks
+  /styles
+  /public
+* Separate UI components (PipelineGrid, InstructionInput, ControlPanel, HazardVisualizer, ForwardingPaths)
+
+2. Code Quality:
+
+* Convert code into modular, reusable React components
+* Use functional components with hooks
+* Add meaningful variable and function names
+* Remove redundant or unused code
+
+3. Documentation:
+
+* Create a professional README.md file including:
+
+  * Project title: Pipeline Hazard Simulator
+  * Description of what the project does
+  * Features (pipeline stages, hazards, stalls, forwarding)
+  * Tech stack (React, Tailwind, etc.)
+  * Setup instructions (npm install, npm start)
+  * Screenshots section (leave placeholders)
+  * Future improvements section
+
+4. Comments & Explanation:
+
+* Add clear inline comments explaining:
+
+  * How pipeline stages are simulated
+  * How hazards are detected
+  * How stalls are inserted
+  * How forwarding logic works
+
+5. Styling:
+
+* Clean up UI using Tailwind CSS
+* Ensure consistent spacing, colors, and layout
+* Maintain dark theme
+
+6. Configuration Files:
+
+* Add package.json with proper dependencies
+* Add .gitignore file (node_modules, build, etc.)
+* Ensure the project runs locally with:
+  npm install
+  npm run dev
+
+7. Deployment Ready:
+
+* Ensure compatibility with platforms like Vercel or Netlify
+* Add build script
+
+8. Final Output:
+
+* Provide all files in a structured format
+* Ensure no missing dependencies or broken imports
+
+Goal:
+Transform this into a clean, professional, and well-documented GitHub project that clearly demonstrates understanding of CPU pipelining, hazards, stalls, and forwarding.
+
+Focus on clarity, structure, and readability so that recruiters and professors can easily understand the project.

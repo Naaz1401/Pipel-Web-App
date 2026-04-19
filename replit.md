@@ -18,7 +18,7 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 
 ## Artifacts
 
-- **Pipeline Hazard Simulator** (`artifacts/pipeline-hazard-simulator`, preview path `/`): React + Vite frontend-only educational simulator for CPU pipelining. It visualizes a 5-stage pipeline, assembly instruction input, RAW hazard detection, stalls/bubbles, forwarding toggle, playback controls, CPI metrics, and explanatory learning panels.
+- **Pipeline Hazard Simulator** (`artifacts/pipeline-hazard-simulator`, preview path `/`): React + Vite frontend-only educational simulator for CPU pipelining. It now has a GitHub-ready structure with separated components, hooks, utilities, styles, README, `.gitignore`, concrete package dependencies, and local/Vercel/Netlify-friendly scripts.
 - **API Server** (`artifacts/api-server`, preview path `/api`): shared Express API scaffold.
 - **Canvas** (`artifacts/mockup-sandbox`, preview path `/__mockup`): design/mockup sandbox.
 

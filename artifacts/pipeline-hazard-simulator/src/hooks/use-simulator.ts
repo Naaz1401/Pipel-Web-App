@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
-import { parseInstructions, simulatePipeline, PipelineSimulation } from '../lib/pipeline';
+import { parseInstructions, simulatePipeline, type PipelineSimulation } from '../utils/pipeline';
 
 const DEFAULT_CODE = `; Example Code
 LOAD R1, 0(R2)

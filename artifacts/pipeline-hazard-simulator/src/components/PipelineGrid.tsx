@@ -1,83 +1,81 @@
-import { PipelineSimulation } from '../lib/pipeline';
 import { motion } from 'framer-motion';
+import { ForwardingPaths } from './ForwardingPaths';
+import type { PipelineSimulation, PipelineStage } from '../utils/pipeline';
 
 interface PipelineGridProps {
   simulation: PipelineSimulation;
   currentCycle: number;
 }
 
-const STAGE_COLORS = {
+const STAGE_COLORS: Record<PipelineStage, string> = {
   IF: 'bg-blue-500 text-white',
   ID: 'bg-purple-500 text-white',
   EX: 'bg-amber-500 text-white',
   MEM: 'bg-emerald-500 text-white',
   WB: 'bg-rose-500 text-white',
-  STALL: 'bg-zinc-700 text-zinc-300 pattern-diagonal-lines pattern-zinc-600 pattern-bg-zinc-700 pattern-size-4 pattern-opacity-100',
+  STALL: 'bg-zinc-700 text-zinc-300 border border-zinc-500/40',
   EMPTY: 'bg-transparent text-transparent'
 };
 
 export function PipelineGrid({ simulation, currentCycle }: PipelineGridProps) {
-  const { instructions, grid, maxCycles, hazards } = simulation;
+  const { instructions, timeline, maxCycles, hazards } = simulation;
+  const forwardingEnabled = hazards.some((hazard) => hazard.resolvedByForwarding);
 
   if (instructions.length === 0) {
     return (
-      <div className="flex h-64 items-center justify-center text-muted-foreground border border-dashed border-border rounded-lg">
+      <div className="flex h-64 items-center justify-center rounded-lg border border-dashed border-border text-muted-foreground">
         Enter instructions to view pipeline
       </div>
     );
   }
 
-  // Determine number of columns to show
-  const cols = Math.max(maxCycles, currentCycle + 2, 10);
-  
+  const visibleColumnCount = Math.max(maxCycles, currentCycle + 2, 10);
+
   return (
-    <div className="w-full overflow-x-auto pb-4 custom-scrollbar">
+    <div className="custom-scrollbar w-full overflow-x-auto pb-4">
       <div className="min-w-max">
-        {/* Header Row */}
-        <div className="flex mb-2">
-          <div className="w-64 shrink-0 font-mono text-xs text-muted-foreground pt-2 px-2">Instruction</div>
-          {Array.from({ length: cols }).map((_, c) => (
-            <div 
-              key={c} 
-              className={`w-12 shrink-0 text-center font-mono text-xs pt-2 ${c === currentCycle ? 'text-primary font-bold' : 'text-muted-foreground'}`}
+        <div className="mb-2 flex">
+          <div className="w-64 shrink-0 px-2 pt-2 font-mono text-xs text-muted-foreground">Instruction</div>
+          {Array.from({ length: visibleColumnCount }).map((_, cycleIndex) => (
+            <div
+              key={cycleIndex}
+              className={`w-12 shrink-0 pt-2 text-center font-mono text-xs ${cycleIndex === currentCycle ? 'font-bold text-primary' : 'text-muted-foreground'}`}
             >
-              CC{c + 1}
+              CC{cycleIndex + 1}
             </div>
           ))}
         </div>
 
-        {/* Grid Rows */}
-        <div className="space-y-1 relative">
-          
-          {/* Active Cycle Highlight */}
-          <div 
-            className="absolute top-0 bottom-0 w-12 bg-primary/10 border-x border-primary/20 pointer-events-none transition-all duration-300"
+        <div className="relative space-y-1">
+          <div
+            className="pointer-events-none absolute bottom-0 top-0 w-12 border-x border-primary/20 bg-primary/10 transition-all duration-300"
             style={{ left: `calc(16rem + ${currentCycle * 3}rem)` }}
           />
 
-          {instructions.map((inst, rowIdx) => (
-            <div key={inst.id} className="flex group relative">
-              <div className="w-64 shrink-0 flex items-center px-2 border-r border-border/50 bg-background z-10 group-hover:bg-muted/30 transition-colors">
-                <span className="font-mono text-sm text-foreground/90 truncate mr-2 flex-1" title={inst.text}>
-                  {inst.text}
+          {instructions.map((instruction, rowIndex) => (
+            <div key={instruction.id} className="group relative flex">
+              <div className="z-10 flex w-64 shrink-0 items-center border-r border-border/50 bg-background px-2 transition-colors group-hover:bg-muted/30">
+                <span className="mr-2 flex-1 truncate font-mono text-sm text-foreground/90" title={instruction.text}>
+                  {instruction.text}
                 </span>
-                {!inst.valid && <span className="text-destructive text-xs">ERR</span>}
+                {!instruction.isValid && <span className="text-xs text-destructive">ERR</span>}
               </div>
-              
+
               <div className="flex">
-                {Array.from({ length: cols }).map((_, colIdx) => {
-                  const stage = colIdx < grid[rowIdx]?.length ? grid[rowIdx][colIdx] : 'EMPTY';
-                  const isVisible = colIdx <= currentCycle;
-                  
+                {Array.from({ length: visibleColumnCount }).map((_, cycleIndex) => {
+                  const stage = cycleIndex < timeline[rowIndex]?.length ? timeline[rowIndex][cycleIndex] : 'EMPTY';
+                  const shouldShowStage = cycleIndex <= currentCycle;
+
                   return (
-                    <div key={colIdx} className="w-12 h-10 shrink-0 p-[2px]">
-                      {isVisible && stage !== 'EMPTY' && (
+                    <div key={cycleIndex} className="h-10 w-12 shrink-0 p-[2px]">
+                      {shouldShowStage && stage !== 'EMPTY' && (
                         <motion.div
-                          initial={{ opacity: 0, scale: 0.8 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          className={`w-full h-full rounded flex items-center justify-center font-mono text-xs font-bold shadow-sm ${STAGE_COLORS[stage]}`}
+                          initial={{ opacity: 0, scale: 0.8, y: 4 }}
+                          animate={{ opacity: 1, scale: 1, y: 0 }}
+                          className={`flex h-full w-full items-center justify-center rounded font-mono text-xs font-bold shadow-sm ${STAGE_COLORS[stage]}`}
+                          title={stage === 'STALL' ? 'Bubble inserted while the instruction waits for safe operand data' : `${stage} pipeline stage`}
                         >
-                          {stage === 'STALL' ? '-' : stage}
+                          {stage === 'STALL' ? 'BUB' : stage}
                         </motion.div>
                       )}
                     </div>
@@ -86,6 +84,10 @@ export function PipelineGrid({ simulation, currentCycle }: PipelineGridProps) {
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="mt-4">
+          <ForwardingPaths hazards={hazards} forwardingEnabled={forwardingEnabled} />
         </div>
       </div>
     </div>
